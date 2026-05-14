@@ -1,0 +1,20 @@
+apiVersion: kaper.io/v1alpha1
+kind: ResourceCanary
+metadata:
+  name: deployment-vpa-sample
+spec:
+  targetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: sample-deployment
+  recommendation:
+    source: VPA
+    vpa:
+      name: sample-vpa
+      selection: Target
+  rollout:
+    steps:
+      - percent: 10
+        pause: 5m
+      - percent: 100
+        pause: 10m
