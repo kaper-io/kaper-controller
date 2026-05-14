@@ -1,0 +1,33 @@
+apiVersion: kaper.io/v1alpha1
+kind: ResourceCanary
+metadata:
+  name: deployment-manual-sample
+spec:
+  targetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: sample-deployment
+  recommendation:
+    source: Manual
+    manual:
+      containers:
+        - name: manager
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "200m"
+              memory: "256Mi"
+  rollout:
+    steps:
+      - percent: 20
+        pause: 1m
+      - percent: 50
+        pause: 5m
+      - percent: 100
+        pause: 10m
+  safety:
+    minReadyPods: 1
+  persistence:
+    mode: AdmissionOnNextPodTemplateChange

@@ -1,0 +1,27 @@
+# permissions for end users to view resourcecanaries.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    app.kubernetes.io/name: clusterrole
+    app.kubernetes.io/instance: resourcecanary-viewer-role
+    app.kubernetes.io/component: rbac
+    app.kubernetes.io/created-by: kaper
+    app.kubernetes.io/part-of: kaper
+    app.kubernetes.io/managed-by: kustomize
+  name: resourcecanary-viewer-role
+rules:
+- apiGroups:
+  - kaper.kaper.io
+  resources:
+  - resourcecanaries
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - kaper.kaper.io
+  resources:
+  - resourcecanaries/status
+  verbs:
+  - get

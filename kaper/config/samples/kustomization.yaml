@@ -1,0 +1,4 @@
+## Append samples of your project ##
+resources:
+- kaper_v1alpha1_resourcecanary.yaml
+#+kubebuilder:scaffold:manifestskustomizesamples

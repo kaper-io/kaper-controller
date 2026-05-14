@@ -1,0 +1,12 @@
+apiVersion: kaper.kaper.io/v1alpha1
+kind: ResourceCanary
+metadata:
+  labels:
+    app.kubernetes.io/name: resourcecanary
+    app.kubernetes.io/instance: resourcecanary-sample
+    app.kubernetes.io/part-of: kaper
+    app.kubernetes.io/managed-by: kustomize
+    app.kubernetes.io/created-by: kaper
+  name: resourcecanary-sample
+spec:
+  # TODO(user): Add fields here
